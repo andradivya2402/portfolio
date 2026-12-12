@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-ink font-sans text-txt-secondary leading-relaxed;
+  }
+
+  section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    @apply bg-cyanx/25 text-txt-primary;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto max-w-6xl px-6 lg:px-8;
+  }
+
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-[0.3em] text-cyanx;
+  }
+
+  .section-heading {
+    @apply text-3xl font-bold tracking-tight text-txt-primary sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12];
+  }
+
+  .card {
+    @apply rounded-xl border border-stroke bg-ink-card shadow-card;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-cyanx/50 hover:shadow-cyan-glow;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-cyanx px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:bg-cyanx-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyanx active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-stroke bg-transparent px-6 py-3 text-sm font-semibold text-txt-primary transition-all duration-300 hover:border-cyanx hover:text-cyanx focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyanx active:scale-[0.98];
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md border border-stroke bg-ink-soft px-2.5 py-1 font-mono text-[11px] text-txt-secondary transition-colors hover:border-cyanx/50 hover:text-cyanx;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-stroke bg-ink px-4 py-3 text-sm text-txt-primary placeholder:text-txt-secondary/40 transition-colors focus:border-cyanx focus:outline-none focus:ring-1 focus:ring-cyanx/50;
+  }
+
+  .divider {
+    @apply border-t border-stroke;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #11161d;
+}
+::-webkit-scrollbar-thumb {
+  background: #303c49;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #28c7d9;
+}
